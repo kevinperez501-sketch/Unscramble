@@ -94,12 +94,43 @@ body{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
+/* Ask Kevin chat panel */
+.kev-chat{box-sizing:border-box;position:fixed;right:16px;bottom:104px;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 130px));background:#fff;color:#12284d;border:2px solid #12284d;border-radius:18px;box-shadow:0 16px 40px rgba(10,23,48,.25);display:flex;flex-direction:column;overflow:hidden;z-index:30;font-family:"Nunito","Trebuchet MS",system-ui,sans-serif}
+.kev-chat[hidden]{display:none}
+.kev-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#12284d;color:#fff}
+.kev-ava{width:32px;height:32px;flex:0 0 32px;background-image:url("pixel-kevin.png");background-repeat:no-repeat;background-size:192px 32px;background-position:0 0;image-rendering:pixelated;border-radius:8px;background-color:#fff}
+.kev-head strong{font-size:.98rem;display:block}
+.kev-head small{display:block;color:#cfe3ee;font-size:.75rem}
+.kev-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit}
+.kev-close:hover{color:#e0a526}
+.kev-log{box-sizing:border-box;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:110px;flex:1;background:#f6f9fc}
+.kev-msg{max-width:90%;font-size:.9rem;line-height:1.45;padding:9px 12px;border-radius:12px}
+.kev-msg.user{align-self:flex-end;background:#12284d;color:#fff;border-bottom-right-radius:4px}
+.kev-msg.bot{align-self:flex-start;background:#fff;border:1px solid #dfe6ef;border-bottom-left-radius:4px}
+.kev-msg.bot a{color:#0d5c7a;font-weight:800}
+.kev-chips{box-sizing:border-box;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #dfe6ef;background:#fff}
+.kev-chips button{font:inherit;font-size:.78rem;font-weight:700;padding:6px 9px;border-radius:999px;border:1px solid #12284d;background:#fff;color:#12284d;cursor:pointer;line-height:1.2}
+.kev-chips button:hover{background:#12284d;color:#fff}
+.kev-form{box-sizing:border-box;display:flex;gap:6px;padding:8px 10px 10px;background:#fff;border-top:1px solid #dfe6ef}
+.kev-form input{flex:1;min-width:0;font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid #c9d5d1;border-radius:10px;color:#12284d}
+.kev-form button{font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border:0;border-radius:10px;background:#e0a526;color:#12284d;cursor:pointer}
+.kev-form button:hover{background:#f0c050}
+.pixel-kev:focus-visible{outline:3px solid #e0a93a;outline-offset:4px;border-radius:8px}
+@media (max-width:600px){.kev-chat{left:10px;right:auto;width:calc(100vw - 20px);bottom:78px;max-height:60vh}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6986158549962617" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-6986158549962617">
 <link rel="icon" type="image/png" href="Logo2.png">
 <link rel="apple-touch-icon" href="Logo2.png">
 <meta name="description" content="Free English learning tools and study guides by Teacher Kevin: Oxford 3000 vocabulary, irregular verbs, tenses, word games and more.">
+
+<style>
+/* Pixel Kevin roaming mascot */
+.pixel-kev{position:fixed;left:0;top:0;width:80px;height:80px;background-image:url("pixel-kevin.png");background-repeat:no-repeat;background-size:480px 80px;background-position:0 0;image-rendering:pixelated;pointer-events:auto;cursor:pointer;touch-action:manipulation;border:0;padding:0;background-color:transparent;appearance:none;-webkit-appearance:none;z-index:9;user-select:none;-webkit-user-select:none;will-change:transform;filter:drop-shadow(0 5px 6px rgba(10,23,48,.18))}
+@media (max-width:600px){.pixel-kev{width:56px;height:56px;background-size:336px 56px}}
+@media (prefers-reduced-motion:reduce){.pixel-kev{filter:none}}
+</style>
 </head>
 <body>
 <p class="hint" id="hint">Hover over the logo, or tap it, to open the menu.</p>
@@ -164,5 +195,204 @@ body{
   <a href="https://www.teacherkevin.com/privacy" style="color:#4b5f80;margin:0 6px;text-decoration:none;font-weight:600">Privacy</a>
   <a href="https://www.teacherkevin.com/terms" style="color:#4b5f80;margin:0 6px;text-decoration:none;font-weight:600">Terms</a>
 </footer>
+
+<section class="kev-chat" id="kevChat" role="dialog" aria-label="Ask Teacher Kevin" hidden>
+  <header class="kev-head">
+    <span class="kev-ava" aria-hidden="true"></span>
+    <div><strong>Teacher Kevin</strong><small>Grammar quick answers</small></div>
+    <button class="kev-close" id="kevClose" type="button" aria-label="Close chat">&times;</button>
+  </header>
+  <div class="kev-log" id="kevLog" aria-live="polite"></div>
+  <div class="kev-chips" id="kevChips" aria-label="Quick questions"></div>
+  <form class="kev-form" id="kevForm" autocomplete="off">
+    <input id="kevInput" type="text" placeholder="Ask a grammar question…" aria-label="Type your question">
+    <button type="submit">Ask</button>
+  </form>
+</section>
+
+<button class="pixel-kev" id="pixelKev" type="button" title="Ask me about grammar" aria-label="Ask Teacher Kevin a question" aria-controls="kevChat" aria-expanded="false"></button>
+
+<script>
+(function(){
+  var el = document.getElementById('pixelKev');
+  if (!el) return;
+  var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var WALK = [2,3,4,5], IDLE = [0,1];
+  var x = 20, y = 0, targetX = 20, dir = 1, moving = false, wait = 0.8;
+  var frame = 0, frameIdx = 0, animT = 0, speed = 42, size = 64, last = 0, started = false;
+  var hoverPause = false, chatPause = false;
+
+  function measure(){
+    size = el.offsetWidth || 64;
+    y = window.innerHeight - size - 10;
+    var maxX = window.innerWidth - size - 8;
+    if (x > maxX) x = maxX;
+    if (x < 8) x = 8;
+  }
+  function draw(){
+    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scaleX(' + dir + ')';
+    el.style.backgroundPosition = (-(frame * size)) + 'px 0px';
+  }
+  function pick(){
+    size = el.offsetWidth || 64;
+    var min = 10, max = window.innerWidth - size - 10;
+    if (max <= min) { moving = false; wait = 2; return; }
+    targetX = min + Math.random() * (max - min);
+    dir = targetX >= x ? 1 : -1;
+    moving = true;
+  }
+  function init(){
+    size = el.offsetWidth || 64;
+    x = Math.min(20, window.innerWidth - size - 10);
+    if (x < 8) x = 8;
+    dir = 1; moving = false; wait = 1.5; frame = 0; frameIdx = 0; animT = 0; last = 0;
+    measure();
+    if (rm && rm.matches) { draw(); return; }
+    pick();
+    draw();
+    if (!started) { started = true; requestAnimationFrame(tick); }
+  }
+  function tick(ts){
+    requestAnimationFrame(tick);
+    if (!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    if (document.hidden) return;
+    if (hoverPause || chatPause) { draw(); return; }
+    if (rm && rm.matches) { draw(); return; }
+    if (moving) {
+      var dx = targetX - x;
+      var step = speed * dt;
+      if (Math.abs(dx) <= step) {
+        x = targetX; moving = false; wait = 1.2 + Math.random() * 3;
+        frame = IDLE[0]; frameIdx = 0; animT = 0;
+      } else {
+        if (dx < 0) dir = -1; else dir = 1;
+        x += (dx > 0 ? 1 : -1) * step;
+        animT += dt;
+        if (animT >= 0.115) { animT = 0; frameIdx = (frameIdx + 1) % WALK.length; }
+        frame = WALK[frameIdx];
+      }
+    } else {
+      wait -= dt;
+      animT += dt;
+      if (animT >= 0.65) { animT = 0; frame = (frame === IDLE[0]) ? IDLE[1] : IDLE[0]; }
+      if (wait <= 0) { pick(); frameIdx = 0; animT = 0; }
+    }
+    draw();
+  }
+  window.addEventListener('resize', function(){
+    measure();
+    if (!(rm && rm.matches) && !moving) { pick(); }
+    draw();
+  });
+  if (rm && rm.addEventListener) rm.addEventListener('change', init);
+  document.addEventListener('visibilitychange', function(){ last = 0; });
+  el.setChatOpen = function(v){ chatPause = !!v; };
+  el.addEventListener('pointerenter', function(){ hoverPause = true; });
+  el.addEventListener('pointerleave', function(){ hoverPause = false; });
+  init();
+})();
+</script>
+
+<script>
+(function(){
+  var mascot = document.getElementById('pixelKev');
+  var panel = document.getElementById('kevChat');
+  if (!mascot || !panel) return;
+  var log = document.getElementById('kevLog');
+  var chips = document.getElementById('kevChips');
+  var form = document.getElementById('kevForm');
+  var input = document.getElementById('kevInput');
+  var closeBtn = document.getElementById('kevClose');
+  var site = 'https://www.teacherkevin.com';
+
+  function lnk(label, path){ return '<a href="' + site + path + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  var TOPICS = [
+    { chip: 'Present perfect', keys: ['present perfect','have you ever','has been','have been','already','yet'],
+      a: 'Use <strong>have/has + past participle</strong> for experience or a result that matters now: <em>I have been to Belize</em>, <em>She has lost her keys</em>. Don\'t use it with a finished time — say <em>I went yesterday</em>, not <em>I have gone yesterday</em>. ' + lnk('Guide', '/present-perfect-guide') + ' · ' + lnk('Practise', '/Irregularverbflashcards') },
+    { chip: 'Simple past', keys: ['simple past','past simple','yesterday','last night','did you','went','ate'],
+      a: 'Use the <strong>past simple</strong> for finished actions at a known time: <em>I ate breakfast at 7</em>, <em>We watched a movie last night</em>. Regular verbs add <strong>-ed</strong>; irregulars change (<em>go → went</em>). After <em>didn\'t</em>, use the base form: <em>I didn\'t go</em>. ' + lnk('Irregular verbs', '/Irregularverbflashcards') + ' · ' + lnk('Tenses', '/TensesFlashCards') },
+    { chip: 'Present simple / continuous', keys: ['present simple','simple present','present continuous','present progressive','now','every day','usually','at the moment'],
+      a: '<strong>Present simple</strong> = habits and facts: <em>She drinks coffee every morning.</em> <strong>Present continuous</strong> = happening now: <em>She is drinking coffee now.</em> Look for time words: <em>every day, usually</em> vs <em>now, at the moment</em>. ' + lnk('Tenses cards', '/TensesFlashCards') + ' · ' + lnk('Sentence game', '/unscramble') },
+    { chip: 'Irregular verbs', keys: ['irregular','past participle','three forms','go went gone','write wrote'],
+      a: 'Learn the three forms: base, past, past participle — <em>go – went – gone</em>, <em>write – wrote – written</em>. The past participle goes after <em>have/has/had</em>: <em>I have written</em>. Practise 10–15 cards a day. ' + lnk('Practise 148 verbs', '/Irregularverbflashcards') },
+    { chip: 'Prepositions', keys: ['preposition','depend on','good at','interested in','look forward to','afraid of'],
+      a: 'Learn the whole phrase, not the preposition alone: <em>depend on, good at, interested in, look forward to</em>. After a preposition a verb takes <em>-ing</em>: <em>good at swimming</em>, <em>look forward to seeing you</em>. ' + lnk('103 cards', '/preposition-flashcards') },
+    { chip: 'Question word + to', keys: ['question word','question words','infinitive','what to do','whether','how to','wh-'],
+      a: 'After phrases like <em>I don\'t know, can you tell me, I can\'t decide</em>, use <strong>question word + to + verb</strong>: <em>I don\'t know what to do.</em> For yes/no questions use <strong>whether + to + verb</strong>: <em>I can\'t decide whether to go.</em> Use <em>whether</em>, not <em>if</em>, before <em>to</em>. ' + lnk('Tenses cards', '/TensesFlashCards') },
+    { chip: 'Future: going to', keys: ['going to','future','plans','tomorrow','next week'],
+      a: 'Use <strong>be + going to + verb</strong> for plans and intentions: <em>I am going to study tonight.</em> Question: <em>Are you going to come?</em> For predictions based on evidence: <em>Look at those clouds — it\'s going to rain.</em> ' + lnk('Sentence game', '/unscramble') + ' · ' + lnk('Tenses cards', '/TensesFlashCards') },
+    { chip: 'Common mistakes', keys: ['mistake','mistakes','actually','spanish speaker','embarrassed','people is'],
+      a: 'Three quick fixes: <em>actually</em> means “in fact” (not “currently”); <em>I am 20 years old</em> (not <em>I have 20 years</em>); and <em>people are</em>, not <em>people is</em>. Also say <em>explain to me</em>, not <em>explain me</em>. ' + lnk('Common mistakes', '/common-mistakes-spanish-speakers') },
+    { chip: 'How do I study?', keys: ['study','start','how do i learn','vocabulary','oxford','practise','practice','where'],
+      a: 'Start with 10–15 flashcards a day — vocabulary or irregular verbs. Then do one unscramble set for the tense you are studying. Read a short guide, use the new structure in 2–3 sentences of your own, and come back tomorrow. Ten minutes daily beats one long session. ' + lnk('Vocab3000', '/Oxford3000flashcards') + ' · ' + lnk('Articles', '/articles') }
+  ];
+
+  function add(who, html){
+    var div = document.createElement('div');
+    div.className = 'kev-msg ' + who;
+    if (who === 'user') { div.textContent = html; } else { div.innerHTML = html; }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+  function respond(text){
+    add('user', text);
+    var t = text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+    var best = null, bestScore = 0;
+    TOPICS.forEach(function(topic){
+      var s = 0;
+      topic.keys.forEach(function(k){ if (t.indexOf(k) > -1) s += k.split(' ').length + k.length / 100; });
+      if (s > bestScore) { bestScore = s; best = topic; }
+    });
+    setTimeout(function(){
+      if (best) add('bot', best.a);
+      else add('bot', 'I don\'t have a ready answer for that yet. Try one of the topics below, or email me at <a href="mailto:kevinperez501@gmail.com">kevinperez501@gmail.com</a>.');
+    }, 200);
+  }
+  function welcome(){
+    if (log.children.length) return;
+    add('bot', 'Hi! I\'m Teacher Kevin. Tap a topic below or type a short grammar question. I answer with simple rules and examples.');
+  }
+  TOPICS.forEach(function(topic){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = topic.chip;
+    b.addEventListener('click', function(){ respond(topic.chip); });
+    chips.appendChild(b);
+  });
+  function open(){
+    panel.hidden = false;
+    mascot.setAttribute('aria-expanded', 'true');
+    if (mascot.setChatOpen) mascot.setChatOpen(true);
+    welcome();
+    setTimeout(function(){ input.focus(); }, 50);
+  }
+  function close(){
+    panel.hidden = true;
+    mascot.setAttribute('aria-expanded', 'false');
+    if (mascot.setChatOpen) mascot.setChatOpen(false);
+  }
+  mascot.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (panel.hidden) open(); else close();
+  });
+  closeBtn.addEventListener('click', close);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    input.value = '';
+    respond(v);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !panel.hidden) close();
+  });
+  document.addEventListener('click', function(e){
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== mascot) close();
+  });
+})();
+</script>
+
 </body>
 </html>
