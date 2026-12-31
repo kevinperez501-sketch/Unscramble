@@ -55,6 +55,9 @@ button.t[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color
 .guide li{margin:3px 0;color:var(--mute)}
 .legal-foot{text-align:center;font-size:.82rem;color:var(--mute);margin-top:4px}
 .legal-foot a{color:var(--mute);margin:0 5px}
+
+.search{width:100%;font:inherit;font-size:1rem;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--front);color:var(--ink);outline:none}
+.search:focus{border-color:var(--accent)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6986158549962617" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-6986158549962617">
@@ -66,6 +69,7 @@ button.t[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color
 <main>
   <header><h1>Irregular verbs</h1><span class="count" id="count"></span></header>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <input class="search" id="search" type="search" placeholder="Search base form, participle or meaning…" aria-label="Search verbs" autocomplete="off">
   <div id="stage">
     <div class="scene">
       <button class="card" id="card" aria-label="Flip card">
@@ -103,6 +107,7 @@ button.t[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color
   <h2>What is a past participle?</h2>
   <p>The past participle is the third form of a verb, used with <em>have/has/had</em> for the present perfect and past perfect (<em>I have gone</em>, <em>she has written</em>) and in the passive voice (<em>the letter was written</em>). This deck shows the base form and the past participle, plus an example sentence in the present perfect.</p>
 </section><p class="legal-foot">
+    <a href="https://www.teacherkevin.com/preposition-flashcards">Prepositions</a>
   <a href="https://www.teacherkevin.com/about">About</a>
   <a href="https://www.teacherkevin.com/contact">Contact</a>
   <a href="https://www.teacherkevin.com/privacy">Privacy</a>
@@ -415,13 +420,15 @@ function say(w,part){
   let t=w==="read"?(part?"red":"reed"):(P[w]||w.replace("/"," or "));
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u);
 }
-let known=new Set(),order=ALL.map(x=>x.id),pos=0,shuffled=false,only=false,reversed=false;
+let known=new Set(),order=ALL.map(x=>x.id),pos=0,shuffled=false,only=false,reversed=false,q="";
+const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 try{const s=JSON.parse(localStorage.getItem("verbs-known")||"[]");known=new Set(s)}catch(e){}
 const $=id=>document.getElementById(id);
 const card=$("card");
 function save(){try{localStorage.setItem("verbs-known",JSON.stringify([...known]))}catch(e){}}
 function build(keepId){
   let ids=ALL.map(x=>x.id);
+  if(q){const f=fold(q);ids=ids.filter(i=>{const v=ALL[i];return fold(v.a+" "+v.b+" "+(v.m||"")).includes(f)})}
   if(shuffled){for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}}
   if(only)ids=ids.filter(i=>!known.has(i));
   order=ids;
@@ -434,7 +441,7 @@ function render(){
   if(empty){
     let d=$("done");
     if(!d){d=document.createElement("div");d.id="done";d.className="done";$("stage").after(d)}
-    d.textContent="You have marked every verb as known. Reset progress to start again.";
+    d.textContent=(q?'No verbs match your search. Try another word or clear it.':'You have marked every verb as known. Reset progress to start again.');
     $("count").textContent=known.size+" of "+ALL.length+" known";return;
   }
   const d=$("done");if(d)d.remove();
@@ -460,8 +467,10 @@ $("got").onclick=()=>rate(true);$("miss").onclick=()=>rate(false);
 $("shuf").onclick=e=>{shuffled=!shuffled;e.target.setAttribute("aria-pressed",shuffled);build();render()};
 $("only").onclick=e=>{only=!only;e.target.setAttribute("aria-pressed",only);build();render()};
 $("rev").onclick=e=>{reversed=!reversed;e.target.setAttribute("aria-pressed",reversed);render()};
+$("search").oninput=e=>{q=e.target.value.trim();build(order[pos]);render()};
 $("reset").onclick=()=>{known.clear();save();build();render()};
 document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea,select"))return;
   if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
   else if(e.key===" "&&document.activeElement!==card&&e.target.tagName!=="BUTTON"){e.preventDefault();card.classList.toggle("flip")}
 });
