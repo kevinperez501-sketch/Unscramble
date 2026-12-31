@@ -69,12 +69,14 @@ h2{font-size:1.02rem;margin:14px 0 6px;font-weight:800}
 .legal-foot a{color:var(--mute);margin:0 5px}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ed-letters{font-size:1.15rem;font-weight:800;letter-spacing:.06em;line-height:1.5;margin:6px 0 2px;color:var(--ink);word-spacing:2px}
 </style>
 </head>
 <body>
 <main>
   <header class="top"><h1>English sounds</h1><span class="count" id="soundCount"></span></header>
-  <p class="hint">Tap a sound to hear an example word and see a tip for Spanish speakers. The buttons under each example also play it.</p>
+  <p class="hint">Tap a sound to hear an example word and see a tip for Spanish speakers. The buttons under each example also play it. Audio: natural voice recordings.</p>
 
   <section aria-label="Sound chart">
     <h2>Consonants</h2>
@@ -114,9 +116,54 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <div class="game-row"><button class="btn" id="ssNext" type="button">Next word →</button></div>
   </section>
 
+  <section class="game" aria-label="-ed pronunciation">
+    <h2>Past simple -ed: look at the last letters</h2>
+    <p class="hint">Regular past verbs add <strong>-ed</strong>, but there are three pronunciations. Look at the final letter(s) of the verb before <em>-ed</em>:</p>
+    <div class="tricky">
+      <div class="tricky-card">
+        <span class="lab">Say /ɪd/ — extra syllable</span>
+        <div class="ed-letters">T · D</div>
+        <p>After final <strong>T</strong> or <strong>D</strong>, -ed is a separate syllable.</p>
+        <div class="pair">
+          <button type="button" class="chip" onclick="say('wanted')">wanted</button>
+          <button type="button" class="chip" onclick="say('needed')">needed</button>
+          <button type="button" class="chip" onclick="say('started')">started</button>
+          <button type="button" class="chip" onclick="say('waited')">waited</button>
+        </div>
+      </div>
+      <div class="tricky-card">
+        <span class="lab">Say /t/ — voiceless</span>
+        <div class="ed-letters">P · K · F · GH · SH · CH · SS · C · X</div>
+        <p>These final letters are voiceless: no vibration in your throat.</p>
+        <div class="pair">
+          <button type="button" class="chip" onclick="say('watched')">watched</button>
+          <button type="button" class="chip" onclick="say('kissed')">kissed</button>
+          <button type="button" class="chip" onclick="say('stopped')">stopped</button>
+          <button type="button" class="chip" onclick="say('cooked')">cooked</button>
+          <button type="button" class="chip" onclick="say('worked')">worked</button>
+          <button type="button" class="chip" onclick="say('walked')">walked</button>
+        </div>
+      </div>
+      <div class="tricky-card">
+        <span class="lab">Say /d/ — voiced</span>
+        <div class="ed-letters">L · N · R · G · V · S · Z · B · M</div>
+        <p>These final letters are voiced (and words ending in a vowel sound also take /d/).</p>
+        <div class="pair">
+          <button type="button" class="chip" onclick="say('played')">played</button>
+          <button type="button" class="chip" onclick="say('cleaned')">cleaned</button>
+          <button type="button" class="chip" onclick="say('lived')">lived</button>
+          <button type="button" class="chip" onclick="say('called')">called</button>
+          <button type="button" class="chip" onclick="say('opened')">opened</button>
+          <button type="button" class="chip" onclick="say('loved')">loved</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><strong>The rule:</strong> voiced final sound → <strong>/d/</strong> · voiceless final sound → <strong>/t/</strong> · after <strong>/t/</strong> or <strong>/d/</strong> → <strong>/ɪd/</strong>. The letters above show the spelling pattern: <em>used</em> ends in /z/ (voiced → /d/), <em>danced</em> and <em>fixed</em> end in /s/ (voiceless → /t/), and vowel endings take /d/ (<em>played, enjoyed, tried</em>). Test yourself in the sorter below.</p>
+  </section>
+
   <section class="game" aria-label="Endings game">
     <h2>3. -ed and -s endings</h2>
-    <p class="hint">Choose the ending sound. Remember: -ed has three sounds, and so does plural -s.</p>
+    <p class="hint">Choose the ending sound. -ed has three sounds (/t/, /d/, /ɪd/) and plural -s has three (/s/, /z/, /ɪz/) — see the rules above.</p>
     <div class="game-row">
       <button class="mode" id="modeEd" type="button" aria-pressed="true">Past -ed</button>
       <button class="mode" id="modeS" type="button" aria-pressed="false">Plural -s</button>
@@ -256,21 +303,43 @@ const ENDINGS = {
 };
 
 const $ = id => document.getElementById(id);
-function say(text){
+const AUDIO_BASE = "audio/";
+const audioEl = new Audio();
+let audioQueue = [], audioIdx = 0;
+function audioFile(w){
+  return AUDIO_BASE + String(w).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") + ".mp3";
+}
+function speechFallback(text){
   if (!("speechSynthesis" in window)) return;
   try { speechSynthesis.cancel(); } catch(e){}
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US"; u.rate = 0.85;
   speechSynthesis.speak(u);
 }
+function stopAudio(){
+  try { audioEl.pause(); audioEl.currentTime = 0; } catch(e){}
+  audioQueue = []; audioIdx = 0;
+}
+function playNextAudio(){
+  if (audioIdx >= audioQueue.length) return;
+  const w = audioQueue[audioIdx++];
+  audioEl.onended = playNextAudio;
+  audioEl.onerror = function(){ speechFallback(w); playNextAudio(); };
+  audioEl.src = audioFile(w);
+  const pr = audioEl.play();
+  if (pr && pr.catch) pr.catch(function(){ speechFallback(w); });
+}
+function say(w){
+  if (!w) return;
+  stopAudio();
+  audioQueue = [w]; audioIdx = 0;
+  playNextAudio();
+}
 function sayQueue(words){
-  if (!("speechSynthesis" in window)) return;
-  try { speechSynthesis.cancel(); } catch(e){}
-  words.forEach(function(w){
-    const u = new SpeechSynthesisUtterance(w);
-    u.lang = "en-US"; u.rate = 0.8;
-    speechSynthesis.speak(u);
-  });
+  if (!words || !words.length) return;
+  stopAudio();
+  audioQueue = words.slice(); audioIdx = 0;
+  playNextAudio();
 }
 function shuffle(a){
   for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
