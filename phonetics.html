@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Sounds — Pronunciation, Minimal Pairs &amp; Word Stress · Teacher Kevin</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6986158549962617" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-6986158549962617">
+<link rel="icon" type="image/png" href="Logo2.png">
+<link rel="apple-touch-icon" href="Logo2.png">
+<meta name="description" content="Free English pronunciation page: 44 IPA sounds with examples and tips for Spanish speakers, minimal-pair listening game, word stress practice and -ed/-s endings sorter.">
+<style>
+:root{--bg:#eef2f0;--ink:#12302b;--mute:#5d746e;--front:#fffdf8;--back:#12302b;--backink:#f2efe6;--accent:#e0a526;--line:#c9d5d1;--ok:#2f7d5b;--no:#b5472f}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1a18;--ink:#e6efec;--mute:#8fa8a1;--front:#17302b;--back:#e8c46a;--backink:#14261f;--accent:#e8c46a;--line:#25403a;--ok:#5fc197;--no:#e5836b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:780px;padding:18px 16px 32px;display:flex;flex-direction:column;gap:12px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font-size:1.3rem;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.02rem;margin:14px 0 6px;font-weight:800}
+.count{color:var(--mute);font-size:.9rem}
+.hint{color:var(--mute);font-size:.88rem;margin:0;line-height:1.5}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.sound{font:inherit;font-weight:700;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--front);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.sound .sym{font-size:1.05rem}
+.sound .kw{font-size:.72rem;color:var(--mute);font-weight:600;margin-top:2px}
+.sound:hover{border-color:var(--accent)}
+.sound[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
+.sound-card{background:var(--front);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sound-head{display:flex;align-items:center;gap:10px}
+.big-sym{font-size:2.1rem;font-weight:800;line-height:1}
+.sound-code{font-size:1.02rem;font-weight:800}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.85rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.tip{font-size:.88rem;line-height:1.45;margin:0;color:var(--mute)}
+.tip b{color:var(--ink)}
+.tricky{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+.tricky-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--front)}
+.tricky-card .lab{font-size:.78rem;font-weight:800;color:var(--mute);letter-spacing:.02em}
+.pair{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+.pair .vs{color:var(--mute);font-size:.8rem}
+.tricky-card p{margin:4px 0 0;font-size:.82rem;color:var(--mute);line-height:1.4}
+.game{border-top:1px solid var(--line);padding-top:8px}
+.game-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{font:inherit;font-weight:700;font-size:.9rem;padding:9px 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.alt{border-color:var(--line);color:var(--mute);font-size:.82rem;padding:6px 12px;border-radius:999px}
+.choice{flex:1;min-width:120px;font:inherit;font-weight:800;font-size:1rem;padding:12px;border-radius:12px;border:2px solid var(--ink);background:var(--front);color:var(--ink);cursor:pointer}
+.choice:hover{border-color:var(--accent)}
+.choice.correct{border-color:var(--ok);background:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--no);background:var(--no);color:#fff}
+.result{font-weight:800;font-size:.95rem;min-height:1.4em;margin:4px 0}
+.mode{font:inherit;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.score{font-size:.88rem;color:var(--mute);font-weight:700}
+.stress-row{display:flex;flex-wrap:wrap;gap:8px}
+.stress-syl{font:inherit;font-weight:800;font-size:1.05rem;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--front);color:var(--ink);cursor:pointer}
+.stress-syl:hover{border-color:var(--accent)}
+.stress-syl.correct{border-color:var(--ok);background:var(--ok);color:#fff}
+.stress-syl.wrong{border-color:var(--no);background:var(--no);color:#fff}
+.guide{border-top:1px solid var(--line);padding-top:12px;font-size:.93rem;line-height:1.6}
+.guide h2{margin:14px 0 4px}
+.guide p{margin:6px 0;color:var(--mute)}
+.guide ul{margin:6px 0 8px 18px;padding:0}
+.guide li{margin:3px 0;color:var(--mute)}
+.legal-foot{text-align:center;font-size:.82rem;color:var(--mute);margin-top:4px}
+.legal-foot a{color:var(--mute);margin:0 5px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><h1>English sounds</h1><span class="count" id="soundCount"></span></header>
+  <p class="hint">Tap a sound to hear an example word and see a tip for Spanish speakers. The buttons under each example also play it.</p>
+
+  <section aria-label="Sound chart">
+    <h2>Consonants</h2>
+    <div class="chart" id="consChart"></div>
+    <h2>Vowels</h2>
+    <div class="chart" id="vowelChart"></div>
+  </section>
+
+  <section class="sound-card" id="soundCard" aria-live="polite">
+    <div class="sound-head"><span class="big-sym" id="sSym"></span><div><span class="sound-code" id="sKw"></span><div class="hint" id="sKind"></div></div></div>
+    <div class="ex" id="sEx"></div>
+    <p class="tip"><b>Tip:</b> <span id="sTip"></span></p>
+    <p class="tip"><b>Watch out:</b> <span id="sMis"></span></p>
+  </section>
+
+  <h2>Tricky sounds for Spanish speakers</h2>
+  <div class="tricky" id="tricky"></div>
+
+  <section class="game" aria-label="Minimal pairs game">
+    <h2>1. Minimal pairs — listen and choose</h2>
+    <p class="hint">Press <strong>Play word</strong>, then choose the word you heard.</p>
+    <div class="game-row">
+      <button class="btn" id="mpPlay" type="button">▶ Play word</button>
+      <span class="score" id="mpScore">Score: 0 / 0</span>
+    </div>
+    <div class="game-row" id="mpChoices"></div>
+    <p class="result" id="mpResult"></p>
+    <div class="game-row"><button class="btn" id="mpNext" type="button">Next pair →</button></div>
+  </section>
+
+  <section class="game" aria-label="Word stress game">
+    <h2>2. Where is the stress?</h2>
+    <p class="hint">Tap the syllable that sounds strongest.</p>
+    <div class="game-row"><span class="score" id="ssScore">Score: 0 / 0</span></div>
+    <div class="stress-row" id="ssChoices"></div>
+    <p class="result" id="ssResult"></p>
+    <div class="game-row"><button class="btn" id="ssNext" type="button">Next word →</button></div>
+  </section>
+
+  <section class="game" aria-label="Endings game">
+    <h2>3. -ed and -s endings</h2>
+    <p class="hint">Choose the ending sound. Remember: -ed has three sounds, and so does plural -s.</p>
+    <div class="game-row">
+      <button class="mode" id="modeEd" type="button" aria-pressed="true">Past -ed</button>
+      <button class="mode" id="modeS" type="button" aria-pressed="false">Plural -s</button>
+      <span class="score" id="enScore">Score: 0 / 0</span>
+    </div>
+    <div class="game-row" id="enChoices"></div>
+    <div class="game-row" id="enOptions"></div>
+    <p class="result" id="enResult"></p>
+    <div class="game-row"><button class="btn" id="enNext" type="button">Next word →</button></div>
+  </section>
+
+  <section class="guide" aria-label="Study guide">
+    <h2>Why English spelling is not pronunciation</h2>
+    <p>English has only 26 letters but about <strong>44 sounds</strong>. One letter can have several sounds (<em>a</em> in <em>cat, car, about</em>), and one sound can be spelled many ways (<em>/iː/</em> in <em>see, sea, meet, machine</em>). That is why the IPA symbols on this page are useful: they show the sound, not the spelling.</p>
+    <p><strong>The schwa /ə/</strong> is the most common sound in English. It is a short, weak "uh" in unstressed syllables: <em>banana</em> = /bəˈnænə/, <em>teacher</em> = /ˈtiːtʃər/, <em>about</em> = /əˈbaʊt/. When you pronounce every vowel strongly, your English sounds "robotic" — let unstressed syllables relax into /ə/.</p>
+
+    <h2>How to practise</h2>
+    <ul>
+      <li><strong>Minimal pairs:</strong> listen to two words that differ by one sound (<em>ship / sheep</em>) and choose. This is the fastest way to train your ear.</li>
+      <li><strong>Say it out loud:</strong> after you hear an example, repeat it twice, then use it in a short sentence of your own.</li>
+      <li><strong>Word stress:</strong> English words have one strong syllable. <em>PHOtograph</em> becomes <em>phoTOgraphy</em> and <em>photoGRAPHic</em>. Stress carries meaning: <em>PRESent</em> (noun) / <em>preSENT</em> (verb).</li>
+      <li><strong>-ed endings:</strong> after /t/ or /d/ → <em>/ɪd/</em> (wanted); after other voiceless sounds → <em>/t/</em> (walked); after other voiced sounds → <em>/d/</em> (played).</li>
+      <li><strong>-s endings:</strong> after sibilants → <em>/ɪz/</em> (watches); after voiceless sounds → <em>/s/</em> (cats); after voiced sounds → <em>/z/</em> (dogs).</li>
+      <li>Ten minutes a day beats one long session. Sound is a muscle skill — small, frequent practice works best.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+    <p><strong>Do I need to learn the IPA symbols?</strong> You don't have to memorise the whole chart, but recognising the symbols for the sounds you find difficult helps you read dictionaries. Every English dictionary shows pronunciation in IPA.</p>
+    <p><strong>What is the difference between /ɪ/ and /iː/?</strong> /ɪ/ is short and relaxed (<em>ship, sit, live</em>); /iː/ is long with more tension in the tongue and lips (<em>sheep, seat, leave</em>). In Spanish both can sound like "i", but English treats them as different sounds.</p>
+    <p><strong>Which sounds should a Spanish speaker work on first?</strong> Start with <em>/ɪ/ vs /iː/</em>, <em>/æ/ vs /e/</em>, <em>th</em> (/θ/ /ð/), <em>/v/ vs /b/</em>, and <em>/z/</em>. Those give the biggest improvement in being understood.</p>
+  </section>
+
+  <p class="legal-foot">
+    <a href="https://www.teacherkevin.com/about">About</a>
+    <a href="https://www.teacherkevin.com/contact">Contact</a>
+    <a href="https://www.teacherkevin.com/privacy">Privacy</a>
+    <a href="https://www.teacherkevin.com/terms">Terms</a>
+  </p>
+</main>
+
+<script>
+const SOUNDS = [
+  // consonants
+  {s:"/p/", kw:"pen", kind:"consonant", ex:["pen","happy","stop"], tip:"Close both lips, then release a puff of air. No vibration in your throat.", mis:"Don't add a vowel after it: say 'pen', not 'pen-uh'."},
+  {s:"/b/", kw:"book", kind:"consonant", ex:["book","baby","job"], tip:"Close both lips and vibrate your voice. It is the voiced partner of /p/.", mis:"Not /v/: 'very' is not 'berry'."},
+  {s:"/t/", kw:"top", kind:"consonant", ex:["top","water","cat"], tip:"Touch the ridge behind your top teeth with your tongue tip, then release a puff of air.", mis:"Make the puff strong: American /t/ is breathy at the start of a word."},
+  {s:"/d/", kw:"dog", kind:"consonant", ex:["dog","ready","bad"], tip:"Same place as /t/ but with voice vibration.", mis:"Not /ð/: 'day' is not 'they'."},
+  {s:"/k/", kw:"cat", kind:"consonant", ex:["cat","because","book"], tip:"The back of the tongue touches the soft palate, then release a puff.", mis:"Keep the /k/ hard before every vowel: 'key' has a /k/ sound."},
+  {s:"/g/", kw:"go", kind:"consonant", ex:["go","again","big"], tip:"Same place as /k/ but with voice.", mis:"Make sure the /g/ is clearly there: 'go', not 'oh'."},
+  {s:"/f/", kw:"fish", kind:"consonant", ex:["fish","coffee","laugh"], tip:"Top teeth rest on the bottom lip and you blow air.", mis:"Don't close both lips like /p/: 'fan' is not 'pan'."},
+  {s:"/v/", kw:"very", kind:"consonant", ex:["very","seven","love"], tip:"Top teeth on the bottom lip, with voice.", mis:"Not /b/: 'very' is not 'berry'."},
+  {s:"/θ/", kw:"think", kind:"consonant", ex:["think","bathroom","both"], tip:"Put the tip of your tongue lightly between your teeth and blow air. No voice.", mis:"Not /t/ or /s/: 'think' is not 'sink'."},
+  {s:"/ð/", kw:"this", kind:"consonant", ex:["this","mother","with"], tip:"Tongue between the teeth, with voice.", mis:"Not /d/: 'they' is not 'day'."},
+  {s:"/s/", kw:"see", kind:"consonant", ex:["see","city","bus"], tip:"Tongue near the ridge behind your teeth; hiss air through the middle.", mis:"Keep it voiceless: 'Sue' is not 'zoo'."},
+  {s:"/z/", kw:"zoo", kind:"consonant", ex:["zoo","easy","dogs"], tip:"Same place as /s/, with voice. Feel your throat vibrate.", mis:"Spanish speakers often make it /s/: 'zoo' is not 'Sue'."},
+  {s:"/ʃ/", kw:"she", kind:"consonant", ex:["she","nation","wash"], tip:"Tongue a little back, lips slightly rounded, long hiss.", mis:"Not /s/: 'she' is not 'see'."},
+  {s:"/ʒ/", kw:"measure", kind:"consonant", ex:["measure","television","usually"], tip:"Voiced /ʃ/. It is rare at the start of English words.", mis:"It is often spelled 's' or 'g': measure, genre."},
+  {s:"/tʃ/", kw:"chair", kind:"consonant", ex:["chair","teacher","watch"], tip:"Start like /t/ with the tongue on the ridge, then burst into a /ʃ/ hiss.", mis:"Not /ʃ/: 'chair' is not 'share'."},
+  {s:"/dʒ/", kw:"job", kind:"consonant", ex:["job","enjoy","bridge"], tip:"The voiced partner of /tʃ/. It starts with a /d/ sound.", mis:"Not /j/: 'job' is not 'yob'."},
+  {s:"/h/", kw:"hat", kind:"consonant", ex:["hat","behind","home"], tip:"Open your throat and breathe out. The /h/ is never silent in English.", mis:"Don't drop it: 'hat' is not 'at'."},
+  {s:"/m/", kw:"man", kind:"consonant", ex:["man","summer","come"], tip:"Lips together and voice through your nose.", mis:"Keep the final /m/ clear: 'come' has an /m/ sound at the end."},
+  {s:"/n/", kw:"no", kind:"consonant", ex:["no","dinner","sun"], tip:"Tongue tip on the ridge behind your teeth; voice goes through the nose.", mis:"Not /ŋ/ at the end: 'sin' is not 'sing'."},
+  {s:"/ŋ/", kw:"sing", kind:"consonant", ex:["sing","thinking","song"], tip:"The back of the tongue touches the soft palate; voice goes through the nose. No /g/ follows.", mis:"Don't add /g/: 'sing' has no /g/ sound."},
+  {s:"/l/", kw:"like", kind:"consonant", ex:["like","hello","well"], tip:"Tongue tip touches the ridge; air flows around the sides.", mis:"The /l/ at the end of a word is softer and darker: 'well'."},
+  {s:"/r/", kw:"red", kind:"consonant", ex:["red","sorry","car"], tip:"Curl the tongue back without touching the roof of your mouth; lips are slightly rounded.", mis:"Not the Spanish trill: a soft English /r/."},
+  {s:"/j/", kw:"yes", kind:"consonant", ex:["yes","yellow","use"], tip:"The 'y' sound: tongue high and forward, then glide quickly to the next vowel.", mis:"Not /dʒ/: 'yes' is not 'jess'."},
+  {s:"/w/", kw:"water", kind:"consonant", ex:["water","away","one"], tip:"Round your lips as if saying 'oo', then glide into the vowel.", mis:"Not /v/: 'water' is not 'vater'."},
+  // vowels
+  {s:"/iː/", kw:"see", kind:"vowel", ex:["see","tree","meet"], tip:"Long and high, lips slightly smiling. It is the 'ee' sound.", mis:"Not short /ɪ/: 'sheep' is not 'ship'."},
+  {s:"/ɪ/", kw:"sit", kind:"vowel", ex:["sit","ship","big"], tip:"Short and relaxed. Lips are not smiling; the sound sits between 'ee' and 'eh'.", mis:"Spanish speakers often use /iː/ here: 'ship' vs 'sheep'."},
+  {s:"/e/", kw:"bed", kind:"vowel", ex:["bed","ten","red"], tip:"Medium-open mouth, like the vowel in Spanish 'elefante'.", mis:"Not /æ/: 'bed' is not 'bad'."},
+  {s:"/æ/", kw:"cat", kind:"vowel", ex:["cat","bad","hand"], tip:"Drop your jaw and widen your mouth. It is bigger and longer than /e/.", mis:"Not /e/: 'bad' is not 'bed'."},
+  {s:"/ɑː/", kw:"father", kind:"vowel", ex:["father","car","start"], tip:"Open your mouth wide, tongue low and back.", mis:"Not /æ/: keep the vowel long and open."},
+  {s:"/ɔː/", kw:"law", kind:"vowel", ex:["law","thought","saw"], tip:"Round your lips, tongue back and low-middle.", mis:"Many American speakers merge /ɔː/ with /ɑː/."},
+  {s:"/ʊ/", kw:"book", kind:"vowel", ex:["book","good","put"], tip:"Short, relaxed, lips slightly rounded.", mis:"Not /uː/: 'full' is not 'fool'."},
+  {s:"/uː/", kw:"food", kind:"vowel", ex:["food","blue","school"], tip:"Long, with very rounded lips pushed forward.", mis:"Not /ʊ/: 'fool' is not 'full'."},
+  {s:"/ʌ/", kw:"cup", kind:"vowel", ex:["cup","bus","love"], tip:"Short, central and relaxed — a lazy 'uh'.", mis:"Not Spanish 'a': 'cup' is not 'cap' or 'cop'."},
+  {s:"/ɜːr/", kw:"bird", kind:"vowel", ex:["bird","work","heard"], tip:"Tongue central and lips neutral, then add an /r/ sound.", mis:"Not like 'beard' — keep it central and short."},
+  {s:"/ə/", kw:"about", kind:"vowel", ex:["about","banana","teacher"], tip:"The schwa: a very weak 'uh'. It is the most common sound in English.", mis:"Let unstressed syllables relax: 'banana' = /bəˈnænə/."},
+  {s:"/ər/", kw:"water", kind:"vowel", ex:["water","doctor","teacher"], tip:"Schwa + /r/ at the end of unstressed syllables.", mis:"Keep the ending soft: 'teacher' does not end with a strong 'or'."},
+  {s:"/eɪ/", kw:"day", kind:"vowel", ex:["day","play","make"], tip:"Glide from /e/ to /i/ — similar to Spanish 'ey' in 'rey'.", mis:"It is one gliding sound, not two separate vowels."},
+  {s:"/aɪ/", kw:"my", kind:"vowel", ex:["my","time","right"], tip:"Glide from 'ah' to 'ee'.", mis:"Avoid a short, pure Spanish 'i'."},
+  {s:"/ɔɪ/", kw:"boy", kind:"vowel", ex:["boy","coin","voice"], tip:"Glide from 'aw' to 'ee'.", mis:"Keep the transition smooth."},
+  {s:"/oʊ/", kw:"go", kind:"vowel", ex:["go","home","know"], tip:"American 'oh': glide from 'oh' to 'oo'.", mis:"Don't keep it a pure, short 'o'."},
+  {s:"/aʊ/", kw:"now", kind:"vowel", ex:["now","house","how"], tip:"Glide from 'ah' to 'oo'.", mis:"Not a short 'au' sound."},
+  {s:"/ɪr/", kw:"near", kind:"vowel", ex:["near","here","clear"], tip:"Short /ɪ/ followed by /r/.", mis:"Not /iː/ + /r/."},
+  {s:"/er/", kw:"hair", kind:"vowel", ex:["hair","care","where"], tip:"Vowel /e/ followed by /r/.", mis:"Not /ɪ/ + /r/."},
+  {s:"/ʊr/", kw:"tour", kind:"vowel", ex:["tour","cure","tourist"], tip:"Short /ʊ/ followed by /r/.", mis:"Some speakers say /ɔːr/; both are common in American English."}
+];
+const TRICKY = [
+  ["ship","sheep","/ɪ/ vs /iː/","Ship is short and relaxed; sheep is long and smiling."],
+  ["bad","bed","/æ/ vs /e/","Bad drops the jaw more than bed."],
+  ["think","sink","/θ/ vs /s/","For think, put your tongue between your teeth."],
+  ["they","day","/ð/ vs /d/","They uses the tongue between the teeth; day uses /d/."],
+  ["very","berry","/v/ vs /b/","Very: top teeth on bottom lip. Berry: both lips."],
+  ["zoo","Sue","/z/ vs /s/","Zoo vibrates your throat; Sue does not."],
+  ["ship","chip","/ʃ/ vs /tʃ/","Ship is a long hiss; chip begins with a /t/ burst."],
+  ["job","yob","/dʒ/ vs /j/","Job starts like a /d/; yob is just the y-glide."],
+  ["cut","cat","/ʌ/ vs /æ/","Cut is short and central; cat opens the mouth wide."],
+  ["live","leave","/ɪ/ vs /iː/","Live is short; leave is long."]
+];
+const PAIRS = [
+  ["ship","sheep"],["bad","bed"],["think","sink"],["they","day"],["very","berry"],["zoo","Sue"],
+  ["ship","chip"],["job","yob"],["cut","cat"],["live","leave"],["full","fool"],["cheap","sheep"]
+];
+const STRESS = [
+  {w:"banana", s:["ba","na","na"], k:1},
+  {w:"computer", s:["com","pu","ter"], k:1},
+  {w:"important", s:["im","por","tant"], k:1},
+  {w:"understand", s:["un","der","stand"], k:2},
+  {w:"education", s:["ed","u","ca","tion"], k:2},
+  {w:"elephant", s:["el","e","phant"], k:0},
+  {w:"restaurant", s:["res","tau","rant"], k:0},
+  {w:"beautiful", s:["beau","ti","ful"], k:0},
+  {w:"tomorrow", s:["to","mor","row"], k:1},
+  {w:"photography", s:["pho","tog","ra","phy"], k:1},
+  {w:"hotel", s:["ho","tel"], k:1},
+  {w:"holiday", s:["hol","i","day"], k:0}
+];
+const ENDINGS = {
+  ed: {
+    answers: ["/t/","/d/","/ɪd/"],
+    words: [
+      ["walked","/t/"],["worked","/t/"],["watched","/t/"],["kissed","/t/"],["stopped","/t/"],["cooked","/t/"],
+      ["played","/d/"],["cleaned","/d/"],["lived","/d/"],["called","/d/"],["opened","/d/"],["loved","/d/"],
+      ["wanted","/ɪd/"],["needed","/ɪd/"],["visited","/ɪd/"],["decided","/ɪd/"],["started","/ɪd/"],["waited","/ɪd/"]
+    ]
+  },
+  s: {
+    answers: ["/s/","/z/","/ɪz/"],
+    words: [
+      ["cats","/s/"],["books","/s/"],["maps","/s/"],["cups","/s/"],["stops","/s/"],
+      ["dogs","/z/"],["plays","/z/"],["cars","/z/"],["goes","/z/"],["sees","/z/"],
+      ["watches","/ɪz/"],["boxes","/ɪz/"],["buses","/ɪz/"],["wishes","/ɪz/"],["changes","/ɪz/"]
+    ]
+  }
+};
+
+const $ = id => document.getElementById(id);
+function say(text){
+  if (!("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); } catch(e){}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+function sayQueue(words){
+  if (!("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); } catch(e){}
+  words.forEach(function(w){
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = "en-US"; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  });
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ---------- sound chart ----------
+$("soundCount").textContent = SOUNDS.length + " sounds";
+const consChart = $("consChart"), vowelChart = $("vowelChart");
+let selectedSound = -1;
+function renderSound(i){
+  selectedSound = i;
+  const so = SOUNDS[i];
+  $("sSym").textContent = so.s;
+  $("sKw").textContent = so.kw;
+  $("sKind").textContent = (so.kind === "vowel" ? "Vowel" : "Consonant") + " · example: " + so.kw;
+  $("sEx").innerHTML = "";
+  so.ex.forEach(function(w){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = w;
+    b.addEventListener("click", function(){ say(w); });
+    $("sEx").appendChild(b);
+  });
+  const all = document.createElement("button");
+  all.type = "button"; all.className = "chip"; all.textContent = "▶ all examples";
+  all.addEventListener("click", function(){ sayQueue(so.ex); });
+  $("sEx").appendChild(all);
+  $("sTip").textContent = so.tip;
+  $("sMis").textContent = so.mis;
+  document.querySelectorAll(".sound").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+  const btn = document.querySelector('.sound[data-i="' + i + '"]');
+  if (btn) btn.setAttribute("aria-pressed", "true");
+}
+function addChartButton(so, i, parent){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "sound"; b.setAttribute("data-i", i);
+  b.setAttribute("aria-pressed","false");
+  b.setAttribute("aria-label", so.s + " as in " + so.kw);
+  b.innerHTML = '<span class="sym">' + so.s + '</span><span class="kw">' + so.kw + '</span>';
+  b.addEventListener("click", function(){ renderSound(i); say(so.kw); });
+  parent.appendChild(b);
+}
+SOUNDS.forEach(function(so, i){ addChartButton(so, i, so.kind === "vowel" ? vowelChart : consChart); });
+let startSound = SOUNDS.findIndex(function(so){ return so.s === "/θ/"; });
+renderSound(startSound >= 0 ? startSound : 0);
+
+// ---------- tricky pairs ----------
+const tricky = $("tricky");
+TRICKY.forEach(function(t){
+  const card = document.createElement("div");
+  card.className = "tricky-card";
+  card.innerHTML = '<span class="lab">' + t[2] + '</span>';
+  const pair = document.createElement("div");
+  pair.className = "pair";
+  [t[0], t[1]].forEach(function(w, idx){
+    if (idx === 1){ const vs = document.createElement("span"); vs.className = "vs"; vs.textContent = "vs"; pair.appendChild(vs); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = w;
+    b.addEventListener("click", function(){ say(w); });
+    pair.appendChild(b);
+  });
+  card.appendChild(pair);
+  const p = document.createElement("p"); p.textContent = t[3];
+  card.appendChild(p);
+  tricky.appendChild(card);
+});
+
+// ---------- minimal pairs game ----------
+let mpOrder = [], mpIdx = 0, mpPair = null, mpTarget = "", mpAnswered = false, mpScore = 0, mpTotal = 0, mpAnsweredTotal = 0;
+function mpNew(){
+  if (!mpOrder.length || mpIdx >= mpOrder.length){ mpOrder = shuffle(PAIRS.map(function(_, i){ return i; })); mpIdx = 0; }
+  mpPair = PAIRS[mpOrder[mpIdx]];
+  mpTarget = mpPair[Math.random() < 0.5 ? 0 : 1];
+  mpAnswered = false;
+  $("mpResult").textContent = "";
+  $("mpChoices").innerHTML = "";
+  mpPair.forEach(function(w){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "choice"; b.textContent = w;
+    b.addEventListener("click", function(){ mpAnswer(w, b); });
+    $("mpChoices").appendChild(b);
+  });
+  $("mpScore").textContent = "Score: " + mpScore + " / " + mpTotal;
+  say(mpTarget);
+}
+function mpAnswer(w, btn){
+  if (mpAnswered) return;
+  mpAnswered = true; mpTotal++;
+  const buttons = $("mpChoices").querySelectorAll("button");
+  buttons.forEach(function(b){
+    if (b === btn) b.classList.add(w === mpTarget ? "correct" : "wrong");
+    else if (b.textContent === mpTarget) b.classList.add("correct");
+    b.disabled = true;
+  });
+  if (w === mpTarget){ mpScore++; $("mpResult").textContent = "✅ Correct — it was " + mpTarget + "."; }
+  else { $("mpResult").textContent = "❌ You chose " + w + " — the word was " + mpTarget + "."; }
+  $("mpScore").textContent = "Score: " + mpScore + " / " + mpTotal;
+}
+$("mpPlay").onclick = function(){ if (mpTarget) say(mpTarget); };
+$("mpNext").onclick = function(){ mpIdx++; mpNew(); };
+mpNew();
+
+// ---------- word stress game ----------
+let ssOrder = [], ssIdx = 0, ssWord = null, ssAnswered = false, ssScore = 0, ssTotal = 0;
+function ssNew(){
+  if (!ssOrder.length || ssIdx >= ssOrder.length){ ssOrder = shuffle(STRESS.map(function(_, i){ return i; })); ssIdx = 0; }
+  ssWord = STRESS[ssOrder[ssIdx]];
+  ssAnswered = false;
+  $("ssResult").textContent = "";
+  $("ssChoices").innerHTML = "";
+  ssWord.s.forEach(function(syl, i){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "stress-syl"; b.textContent = syl;
+    b.addEventListener("click", function(){ ssAnswer(i, b); });
+    $("ssChoices").appendChild(b);
+  });
+  $("ssScore").textContent = "Score: " + ssScore + " / " + ssTotal;
+}
+function ssAnswer(i, btn){
+  if (ssAnswered) return;
+  ssAnswered = true; ssTotal++;
+  const buttons = $("ssChoices").querySelectorAll("button");
+  buttons.forEach(function(b, idx){
+    if (idx === ssWord.k) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  const strong = ssWord.s.map(function(x, idx){ return idx === ssWord.k ? "<u>" + x.toUpperCase() + "</u>" : x; }).join("·");
+  if (i === ssWord.k){ ssScore++; $("ssResult").innerHTML = "✅ Yes! " + strong; }
+  else { $("ssResult").innerHTML = "❌ The stress is on " + ssWord.s[ssWord.k].toUpperCase() + ": " + strong; }
+  $("ssScore").textContent = "Score: " + ssScore + " / " + ssTotal;
+  say(ssWord.w);
+}
+$("ssNext").onclick = function(){ ssIdx++; ssNew(); };
+ssNew();
+
+// ---------- endings game ----------
+let enMode = "ed", enOrder = [], enIdx = 0, enWord = null, enAnswered = false, enScore = 0, enTotal = 0;
+function enNew(){
+  const data = ENDINGS[enMode];
+  if (!enOrder.length || enIdx >= enOrder.length){ enOrder = shuffle(data.words.map(function(_, i){ return i; })); enIdx = 0; }
+  enWord = data.words[enOrder[enIdx]];
+  enAnswered = false;
+  $("enResult").textContent = "";
+  $("enChoices").innerHTML = "";
+  const wb = document.createElement("span");
+  wb.className = "stress-syl"; wb.style.cursor = "pointer"; wb.textContent = enWord[0];
+  wb.title = "Play word"; wb.addEventListener("click", function(){ say(enWord[0]); });
+  $("enChoices").appendChild(wb);
+  $("enOptions").innerHTML = "";
+  data.answers.forEach(function(a){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "choice"; b.textContent = a;
+    b.addEventListener("click", function(){ enAnswer(a, b); });
+    $("enOptions").appendChild(b);
+  });
+  $("enScore").textContent = "Score: " + enScore + " / " + enTotal;
+  say(enWord[0]);
+}
+function enAnswer(a, btn){
+  if (enAnswered) return;
+  enAnswered = true; enTotal++;
+  const buttons = $("enOptions").querySelectorAll("button");
+  buttons.forEach(function(b){
+    if (b.textContent === enWord[1]) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+    b.disabled = true;
+  });
+  if (a === enWord[1]){ enScore++; $("enResult").textContent = "✅ Correct — " + enWord[0] + " ends with " + enWord[1] + "."; }
+  else { $("enResult").textContent = "❌ " + enWord[0] + " ends with " + enWord[1] + "."; }
+  $("enScore").textContent = "Score: " + enScore + " / " + enTotal;
+}
+$("enNext").onclick = function(){ enIdx++; enNew(); };
+$("modeEd").onclick = function(){ enMode = "ed"; $("modeEd").setAttribute("aria-pressed","true"); $("modeS").setAttribute("aria-pressed","false"); enOrder = []; enIdx = 0; enScore = 0; enTotal = 0; enNew(); };
+$("modeS").onclick = function(){ enMode = "s"; $("modeS").setAttribute("aria-pressed","true"); $("modeEd").setAttribute("aria-pressed","false"); enOrder = []; enIdx = 0; enScore = 0; enTotal = 0; enNew(); };
+enNew();
+</script>
+</body>
+</html>
